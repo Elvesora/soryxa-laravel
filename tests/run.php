@@ -91,4 +91,12 @@ assertSameValue([
     'policy_key' => 'signup',
 ], $payload, 'validation payload should include email and optional policy key only');
 
+$withoutUsage = $body;
+unset($withoutUsage['usage']);
+$unknown = ValidationResult::fromResponse($withoutUsage, []);
+assertSameValue(null, $unknown->usage->remaining, 'unknown balance should not report zero');
+assertSameValue(null, $unknown->usage->limit, 'missing limit should be null');
+assertSameValue(null, $unknown->usage->usagePercent(), 'missing balance should have no percentage');
+assertSameValue(1.0, $result->usage->usagePercent(), 'legacy usage should still work');
+
 echo "All Laravel SDK contract tests passed." . PHP_EOL;

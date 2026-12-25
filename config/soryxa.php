@@ -11,7 +11,7 @@ return [
     | No trailing slash.
     |
     */
-    'base_url' => 'https://soryxa.elvesora.com',
+    'base_url' => 'https://www.elvesora.com',
 
     /*
     |--------------------------------------------------------------------------

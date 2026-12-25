@@ -1,6 +1,8 @@
 # Elvesora Soryxa Laravel SDK
 
-Official Laravel SDK for the [Soryxa](https://www.elvesora.com/soryxa) email validation API. It validates email addresses through `/api/v1/validate` and returns the current Soryxa decision contract, including policy, rollout, score-adjustment, usage, and response-header metadata.
+**Upgrading to 2.0.0.** The API moved to `https://www.elvesora.com`. Remove any old base URL override. `Usage::$remaining`, `Usage::$limit` and `usagePercent()` are now nullable and stay null, because the API no longer returns balances. Each completed validation costs 1 credit.
+
+Official Laravel SDK for the [Soryxa](https://www.elvesora.com/email-validation-api) email validation API. It validates email addresses through `/api/v1/validate` and returns the current Soryxa decision contract, including policy, rollout, score-adjustment, usage, and response-header metadata.
 
 ## Requirements
 
@@ -31,7 +33,7 @@ SORYXA_API_TOKEN=your-api-token
 
 | Variable | Default | Description |
 |---|---|---|
-| `SORYXA_API_TOKEN` | required | Bearer token from your Soryxa dashboard |
+| `SORYXA_API_TOKEN` | required | Validation key from [API keys](https://www.elvesora.com/account/api-keys) |
 | `SORYXA_TIMEOUT` | `30` | Request timeout in seconds |
 | `SORYXA_RETRIES` | `0` | Number of retries on 5xx errors |
 | `SORYXA_RETRY_DELAY` | `100` | Delay between retries in milliseconds |
@@ -186,7 +188,7 @@ $result->warningChecks();
 
 ## Usage Tracking
 
-Every successful API response includes current usage:
+The API no longer returns balances, so these values are null. Read the shared balance in your Elvesora account.
 
 ```php
 $result->usage->remaining;
@@ -262,13 +264,13 @@ try {
 } catch (AuthenticationException $e) {
     // 401: invalid, expired, or missing token.
 } catch (SubscriptionException $e) {
-    // 402: no active subscription.
+    // 402: inactive subscription and not enough credits.
 } catch (InsufficientScopeException $e) {
     // 403: token lacks required scope.
 } catch (ValidationException $e) {
     // 422: invalid input.
 } catch (UsageLimitException $e) {
-    // 429: usage limit exceeded.
+    // 429: not enough credits, or too many requests.
 } catch (ServerException $e) {
     // 5xx: server-side error.
 } catch (ConnectionException $e) {
